@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asynchronous In JavaScript</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* padding: 20px;
+        */
+    }
+
+
+    .container {
+      background-color: transparent;
+      padding: 30px 20px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .button {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .start,
+    .stop {
+      height: 30px;
+      width: 50px;
+      border-radius: 20px;
+      border: none;
+    }
+
+    .heading {
+      color: black;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="heading">This Is Heading</h1>
+    <div class="button">
+      <button class="start">Start</button>
+      <button class="stop">Stop</button>
+    </div>
+  </div>
+
+  <script>
+    // (Math.floor(Math.random() * (max_value - min_value + 1)) + min_value);
+
+    // type 1
+    /*
+          function setRandomColor(str) {
+            // console.log("Hello World", str)
+            let randomRed = Math.floor(Math.random() * 255);
+            let randomBlue = Math.floor(Math.random() * 255);
+            let randomGreen = Math.floor(Math.random() * 255);
+            let color1 = `rgb(${randomRed},${randomBlue},${randomGreen})`;
+    
+            randomRed = Math.floor(Math.random() * 255);
+            randomBlue = Math.floor(Math.random() * 255);
+            randomGreen = Math.floor(Math.random() * 255);
+            let color2 = `rgb(${randomRed},${randomBlue},${randomGreen})`;
+    
+            document.querySelector(
+              "body"
+            ).style.backgroundImage = `linear-gradient(135deg,${color1},${color2})`;
+          }
+    */
+
+// type 2
+    function setHasClor() {
+      const hexCode = '0123456789ABCDEF'
+      let color = '#'
+
+      for (let i = 0; i < 6; i++) {
+        color += hexCode[Math.floor(Math.random() * 16)]
+      }
+      return color
+    }
+
+    function setRandomColor(str) {
+      // console.log("Hello World", str)
+
+      let colorOne = setHasClor()
+      let colorTwo = setHasClor()
+      let colorThree = setHasClor()
+
+      document.querySelector("body").style.backgroundImage = `linear-gradient(135deg,${colorOne},${colorTwo},${colorThree})`;
+    }
+
+    let setRandomColorId;
+
+    document.querySelector(".start").addEventListener("click",() => {
+      if (!setRandomColorId){
+        setRandomColorId = setInterval(setRandomColor, 1000, "Prateek");
+      }
+      },false);
+
+    document.querySelector(".stop").addEventListener("click",() => {
+        clearInterval(setRandomColorId);
+        // for profesional and memory clean
+        setRandomColorId = null
+      },false);
+  </script>
+</body>
+
+</html>

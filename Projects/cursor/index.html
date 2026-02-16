@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position : relative;
+            width: 50%;
+            height: 50vh;
+            background-color: #212121;
+        }
+        .container-2{
+            position : relative;
+            width: 50%;
+            height: 50vh;
+            background-color: #0e8fca;
+        }
+        .container-3{
+            position : relative;
+            width: 50%;
+            height: 50vh;
+            background-color: #bdca0e;
+        }
+
+        .circle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: red;
+            pointer-events: none;
+            transition: all 0.10s ease;
+            
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <ul>
+            <li>List-1</li>
+            <li>List-2</li>
+            <li>List-3</li>
+            <li>List-4</li>
+            <li>List-5</li>
+        </ul>
+
+    </div>
+
+    <div class="container-2">
+        <ul>
+            <li>List-1</li>
+            <li>List-2</li>
+            <li>List-3</li>
+            <li>List-4</li>
+            <li>List-5</li>
+        </ul>
+    </div>
+    <div class="container-3">
+        <div class="type-str">Lorem ipsum</div>
+    </div>
+
+    <script>
+        
+        
+        
+        (function(){
+            const cursor = document.createElement('div');
+            cursor.className = 'circle'
+            document.body.appendChild(cursor)
+            document.addEventListener('mousemove', (event) => {
+
+            // cursor.style.transform = `translate(${event.clientX-15}px, ${event.clientY-15}px)`;
+
+            // cursor.style.top = (event.clientY-10) + 'px';
+            // cursor.style.left = (event.clientX-10) + 'px'
+
+            cursor.style.top = (event.pageY-10) + 'px';
+            cursor.style.left = (event.pageX-10) + 'px'
+
+
+            });
+            console.log('IFFE')
+        })();    
+
+        const myBody = document.body
+        myBody.addEventListener('click', function(event){
+            console.log(event)
+            const mydate = new Date()
+            console.log(`You Click Afetr Reload the page : ${((event.timeStamp)/1000).toFixed(2)}`);
+            console.log(event.target);
+            console.log(event.currentTarget);
+            console.log(event.srcElement);
+        });
+
+        let i = 0;
+        myBody.addEventListener('keypress', function(event){
+            const myNewC = document.querySelector('.type-str')
+            const myString = myNewC.textContent        
+            while(myString[i] === event.key && i<myString.length){
+                i++;
+                console.log(i, myString.length)
+                if(i === myString.length && myString[i-1] === event.key){
+                    alert('You Win 😣')
+                    i = 0
+                }
+            }
+        });
+
+    </script>
+</body>
+
+</html>

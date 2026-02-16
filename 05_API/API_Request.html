@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root{
+            --border-primary: #858585;
+        }
+        table td, table th {
+            border: 1px solid var(--border-primary);
+            padding: .5rem .75rem;
+            vertical-align: middle;
+        }
+
+        .userImage{
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p>Request Using XMLHttpRequest</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Value</th>
+                    <th>State</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>0</code></td>
+                    <td><code>UNSENT</code></td>
+                    <td>Client has been created. <code>open()</code> not called yet.</td>
+                </tr>
+                <tr>
+                    <td><code>1</code></td>
+                    <td><code>OPENED</code></td>
+                    <td><code>open()</code> has been called.</td>
+                </tr>
+                <tr>
+                    <td><code>2</code></td>
+                    <td><code>HEADERS_RECEIVED</code></td>
+                    <td><code>send()</code> has been called, and headers and status are available.</td>
+                </tr>
+                <tr>
+                    <td><code>3</code></td>
+                    <td><code>LOADING</code></td>
+                    <td>Downloading; <code>responseText</code> holds partial data.</td>
+                </tr>
+                <tr>
+                    <td><code>4</code></td>
+                    <td><code>DONE</code></td>
+                    <td>The operation is complete.</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <div class="userdata">
+            <h1>Your Data Is</h1>
+        </div>
+
+    </div>
+
+
+    <script>
+        // request Url, 
+        const requestUrl = 'https://api.github.com/users/prateek-gith'
+
+        // create a object from XMLHttpsRequest()
+        const xhr = new XMLHttpRequest();
+
+        // GE request to the URL
+        xhr.open('GET', requestUrl, true);
+
+        // we execute a function and store in a variable "xhr.onreadystatechange"
+        // When state Change then what we want to do, we define in function , and hold in "xhr.onreadystatechange" 
+        xhr.onreadystatechange = function () {
+            // console.log(xhr.readyState)
+            // xhr.readyState === 4 && xhr.status === 200)
+            if (xhr.readyState === 4) {
+                // this.responseText -> data get as a string format, we typecast into json format
+                const data = JSON.parse(this.responseText)
+                // console.log(data.id)
+                // console.log(data['followers'])
+
+                getUserData(data)
+            }
+        }
+
+        // we send the requst, without xhr.send() we never get the data, and put the data 
+        // basically above code we define what we want to do with URL
+        // xhr.send() -> now hit the url execute the above code
+        xhr.send()
+
+
+
+
+        // getUserData
+        function getUserData(data) {
+            const myp = document.createElement('p')
+            myp.textContent = data.name
+            
+            const userdataDiv = document.querySelector('.userdata')
+            userdataDiv.appendChild(myp)
+            
+            const userImage = document.createElement('img')
+            userImage.src = `${data.avatar_url}`
+            userImage.className = 'userImage'
+            userdataDiv.appendChild(userImage)
+
+        }
+
+
+    </script>
+
+</body>
+
+</html>

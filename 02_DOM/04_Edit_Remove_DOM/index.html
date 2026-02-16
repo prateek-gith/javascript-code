@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <div class="parent">
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+        <div class="day">Friday</div>
+        <div class="day">Saturday</div>
+        <div class="day">Sunday</div>
+    </div>
+
+</body>
+<script>
+
+    // Add Element
+    function addElement(name){
+        const createLi = document.createElement('div')
+        createLi.className = 'year'
+        createLi.innerHTML = name
+        document.querySelector('.parent').appendChild(createLi)
+    }
+    // addElement('January')
+    // addElement('Februry')
+
+    function addElementOptimizeWay(name){
+        const createLi = document.createElement('div')
+        createLi.className = 'year'
+        createLi.appendChild(document.createTextNode(name))
+        document.querySelector('.parent').appendChild(createLi)
+    }
+
+    // addElementOptimizeWay('March')
+    // addElementOptimizeWay('April')
+
+
+    // Edit Element
+    function editElement(text){
+        const slectSecondValue = document.querySelector('.day:nth-child(2)')
+        // type 1
+        // slectSecondValue.innerHTML = text
+
+        // type 2
+        // slectSecondValue.outerHTML = `<div class="day"> ${text} </div>`
+
+        // type 3
+        const createDiv = document.createElement('div')
+        createDiv.className = 'year'
+        createDiv.textContent = text
+
+        slectSecondValue.replaceWith(createDiv)
+    }
+    editElement('TuesDay With Replace Value')
+
+    // Remove Element
+    const lastElemnt = document.querySelector('.parent').lastElementChild
+    // console.log(lastElemnt)
+    lastElemnt.remove()
+
+
+
+</script>
+
+</html>

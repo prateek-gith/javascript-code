@@ -1,0 +1,36 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form, .listofdoto{
+    width: 30vw;
+    /* height: 100%; */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 2px dotted red;
+}
+
+ul{
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+    /* border: 1px dotted gray; */
+}
+
+li{
+    border: 1px dotted rgb(46, 192, 33);
+
+}

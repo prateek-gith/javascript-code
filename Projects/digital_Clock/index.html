@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif; /* Optional digital font */
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    max-width: 400px;
+    width: 90%;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .clock-result {
+    font-size: 48px;
+    font-weight: bold;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    letter-spacing: 2px;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    h1 {
+      font-size: 24px;
+    }
+
+    .clock-result {
+      font-size: 36px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+  }
+
+  /* Optional: Include Google Font for digital feel */
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+</style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>Digital Clock</h1>
+        <div class="clock-result"></div>
+    </div>
+
+    <!-- My Script : When We Not Use Form -->
+    <script>
+        const clockResult = document.querySelector('.clock-result')
+
+        setInterval(()=>{
+            const date = new Date()
+            
+            // type 1
+            // const hours = date.getHours()
+            // const minutes = date.getMinutes()
+            // const seconds = date.getSeconds()
+            // 
+            // // const ampm = hours >= 
+            // clockResult.innerHTML = `${hours} : ${minutes} : ${seconds}`
+
+            // type 2
+            const time = date.toLocaleTimeString()
+            clockResult.innerHTML = time
+
+        }, 1000)
+        
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asynchronous In JavaScript</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="heading">This Is Heading</h1>
+        <button class="stop">Stop</button>
+    </div>
+
+
+
+
+
+    <script>
+        function setMyTime(){
+            alert("Hello World")
+        }
+
+        const mySetTimeOut = setTimeout( setMyTime, 6000 )
+    
+
+        document.querySelector('button').addEventListener('click', ()=>{
+            clearTimeout(mySetTimeOut);
+        },false )
+
+    </script>
+</body>
+</html>

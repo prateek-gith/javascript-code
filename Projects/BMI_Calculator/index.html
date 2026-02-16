@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        /* 
+        input[type='text']{
+            background-color: red;
+        }
+        */
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>BMI Calculator</h1>
+        <form>
+            <p>
+                <label for="height">Height In CM : </label>
+                <input type="text" name="" id="height">
+            </p>
+            <p>
+                <label for="weight">Weight In KG : </label>
+                <input type="text" name="" id="weight">
+            </p>
+            <button>Calculate</button>
+            <div class="result">BMI Calculate As Pr Given Weight And height </div>
+
+            <div id="weight-guide">
+                <h3>BMI Weight Guide</h3>
+                <p>Under Weight : Less Than 18.6</p>
+                <p>Normal Range : Between 18.6 To 24.9</p>
+                <p>OverWeight : Grater Than 24.9</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- My Script : When We Not Use Form -->
+    <!-- 
+    <script>
+        const heightInput = document.getElementById('height')
+        const weightInput = document.getElementById('weight')
+
+        const calcButton = document.querySelector('button')
+        const resultDiv = document.querySelector('.result')
+
+        calcButton.addEventListener('click', () => {
+            const height = parseFloat(heightInput.value)
+            const weight = parseFloat(weightInput.value)
+
+            console.log(`Height ${height}, Weight ${weight}`)
+            resultDiv.innerHTML = resultDiv.innerHTML + (height * weight)
+        })
+    </script>
+
+    -->
+
+    <script>
+        const heightInput = document.getElementById('height')
+        const weightInput = document.getElementById('weight')
+
+        const formButton = document.querySelector('form')
+        const resultDiv = document.querySelector('.result')
+
+        formButton.addEventListener('submit', (event) => {
+            event.preventDefault()
+            const height = parseFloat(heightInput.value)
+            const weight = parseFloat(weightInput.value)
+
+            if(height === '' || height < 0 || isNaN(height) || weight === '' || weight < 0 || isNaN(weight) ){
+                resultDiv.innerHTML = ` Please  Enter A Valid Height Or Valid Weight ${height}, ${weight}`
+            }
+            else{
+                // console.log(`Height ${height}, Weight ${weight}`)
+                const calculateBMI = (weight / ((height*height)/10000)).toFixed(2)
+
+                let suggestBMI = ''
+                if(calculateBMI < 18.6){
+                    suggestBMI = `You Are Under Weight`
+                }else if(calculateBMI >= 18.60 && calculateBMI <= 24.90){
+                    suggestBMI = `You Are Normal Range`
+                }else{
+                    suggestBMI = `You Are OverWeight`
+                }
+
+                resultDiv.innerHTML = `Your BMI  ${calculateBMI}, ${suggestBMI}`
+                
+            }
+
+        })
+    </script>
+
+</body>
+
+</html>

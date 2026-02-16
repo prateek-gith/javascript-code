@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <div class="parent">
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+        <div class="day">Friday</div>
+        <div class="day">Saturday</div>
+        <div class="day">Sunday</div>
+    </div>
+
+</body>
+<script>
+    // Get the parent element
+    //const parant = document.querySelector(".parent")
+    // console.log(parant)
+    
+    // get the child 
+    // const child = parant.children
+    // console.log(child)
+
+    // for(let i=0; i<child.length;i++){
+    //     console.log(child[i].textContent)
+    // }
+    // child[1].style.color = 'orange'
+
+    // get first element
+    // console.log(parant.firstElementChild.innerHTML)
+    // console.log(parant.lastElementChild.innerHTML)
+
+    const firstDay = document.querySelector('.day')
+    // console.log(firstDay.parentElement)
+    // console.log(firstDay.nextElementSibling)
+    // console.log(firstDay.previousElementSibling)
+
+    // it return all node which is inside the parent element with newline(\n)
+    // and return a NodeList
+    // console.log(parant.childNodes)
+</script>
+
+<script>
+    const createCustomDiv = document.createElement("div")
+    console.log(createCustomDiv)
+
+    // add class
+    createCustomDiv.className ="custom-class"
+    createCustomDiv.id = "custom-Id"
+
+    createCustomDiv.setAttribute('title', "custom-title")
+
+    createCustomDiv.style.backgroundColor = 'black'
+    createCustomDiv.style.padding = '20px'
+    createCustomDiv.style.color = 'white'
+
+    // we can add innertext using two type
+    // 1. innerHTML
+    createCustomDiv.innerText = "This div is create using JavaScript"
+
+    // 2. createTextNode("TEXT_CONTENT")
+    const textNode = document.createTextNode("This Div Is Create Using JavaScript with CreateTextNode()")
+    createCustomDiv.appendChild(textNode)
+
+    // we can attach this div inside the body
+    document.body.appendChild(createCustomDiv)
+</script>
+</html>

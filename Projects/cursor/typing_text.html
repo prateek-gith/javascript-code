@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Speed Test</title>
+  <style>
+    #text-container span {
+      font-size: 24px;
+      font-weight: bold;
+      color: gray;
+    }
+
+    .correct {
+      color: green !important;
+    }
+
+    .incorrect {
+      color: red !important;
+    }
+
+    #input-box {
+      margin-top: 20px;
+      font-size: 20px;
+      padding: 8px;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Typing Test</h2>
+  <div id="text-container"></div>
+  <input type="text" id="input-box" placeholder="Start typing..." autofocus>
+
+  <script>
+    const text = "Prateek Yadav";
+    const container = document.getElementById("text-container");
+    const inputBox = document.getElementById("input-box");
+
+    // Create spans for each character
+    const spanElements = [];
+    for (let char of text) {
+      const span = document.createElement("span");
+      span.textContent = char;
+      container.appendChild(span);
+      spanElements.push(span);
+    }
+
+    inputBox.addEventListener("input", () => {
+      const userInput = inputBox.value;
+
+      for (let i = 0; i < spanElements.length; i++) {
+        const span = spanElements[i];
+        const typedChar = userInput[i];
+
+        if (typedChar == null) {
+          // Reset color
+          span.classList.remove("correct", "incorrect");
+        } else if (typedChar === text[i]) {
+          span.classList.add("correct");
+          span.classList.remove("incorrect");
+        } else {
+          span.classList.add("incorrect");
+          span.classList.remove("correct");
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

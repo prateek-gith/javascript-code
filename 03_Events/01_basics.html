@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events In JavaScript</title>
+    <style>
+        li>span{
+            width: 100px;
+            height: 100px;
+            border: 2px solid red;
+            display: block;
+            margin-top: 5px;
+            display: grid;
+            align-content: center;
+            text-align: center;
+        }
+
+        li{
+            list-style: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <ul class='myul'>
+            <li class="li-1 li"><span id="img-1">Image-1</span></li>
+            <li class="li-2 li"><span id="img-2">Image-2</span></li>
+            <li class="li-3 li"><span id="img-3">Image-3</span></li>
+            <li class="li-4 li"><span id="img-4">Image-4</span></li>
+            <li class="li-5 li"><span id="img-5">Image-5</span></li>
+            <p class="p-para">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel, velit.</p>
+        </ul>
+    </div>
+
+    <script>
+
+        /*
+            event is when we want to hit/occur something on do somthing eg. onlick change the button color
+            
+            basically we use event three type
+            1. inside the element eg. <div class="mydiv" onclick = 'alert('this is div')'> My Div </div>
+            2. using function eg. <div class="mydiv" onclick = "myfunction_name()"> My Div </div>
+                    and function define in javascrit file/tag
+            3. using event listener eg. SELECT_ELEMENT.addEvenetListener('EVENT_TYPE', CALLBACK_FUNTION(){
+                                            CODE WHEN EVENT OCCUR
+                                        },PROPAGATION (true/False) );
+
+            SELECT_ELEMENT = document.getElementById('MYID'), etc....
+            EVENT_TYPE = onclick, onhover, onfocus, onblur, onsubmit, onreset
+            CALLBACK_FUNCTION = function without name, arrow function, or if function outside then pass REFERENCE only
+            PROPAGATION = TRUE/FALSE, default is false
+
+            PROPAFATION = it is define how my evnet execute when more then one event are lisining my element
+                          eg. in this code 'img-3' listen two event 1. using parent 'ul', 2. itself
+                          if we set propagation to false then first 'itself' is hit then parent 'ul' is hit -> "that's call BUBBLING"
+                          if we set propagation to true then first parent 'ul' is hit second 'itself' is hit - > "That's Call Capturing"
+
+                          when we want to stop the parent event hit then we use in the child, event.stopPropagation()
+        */
+
+       
+
+        const myUl = document.querySelector('.myul')
+
+        myUl.addEventListener('click', (event) => {
+
+            // we use "event.preventDefault()" for stop the by default nature of any event/tag.
+            // eg. if we use form them by default nature of form is submit data, eigther url or invisible 'post' method
+            // event.preventDefault() - > stop the submit nature of from for occure some event
+            // you can see example in Poject folder -> Projects/guess_the_number/index.html
+            // event.preventDefault()
+            console.log('Click Using Parent UL');
+            // console.log("First", event.target);
+        }, false);
+
+
+        const myli = document.getElementById('img-3')
+        myli.addEventListener('click', (event) => {
+            // event.stopPropagation()
+            console.log('Click on Li');
+            // console.log("Second", myli, event.target);
+        }, false);
+
+
+        // When We Want, Give me the element(li,div,span,p,h, etc.) which is inside the selected element, while click on this element
+        // eg.
+    </script>
+</body>
+
+</html>
